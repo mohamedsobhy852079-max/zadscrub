@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAD Quiet Luxury Catalog</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Montserrat:wght@100;300;400;700&display=swap');
+
+        @page {
+            margin: 0;
+        }
+
+        :root {
+            --bg-matte: #0D0D0D; 
+            --primary-dark: #1A1A1A;
+            --gold-champagne: #DFBA73; 
+            --gold-hover: #F2D194;
+            --text-light: #F5F5F5;
+            --text-muted: #A6A6A6;
+            --border-color: rgba(223, 186, 115, 0.25);
+            --luxury-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #FDFDFD;
+            color: #222222;
+            line-height: 1.7;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* تصميم متجاوب ومرن للصفحات */
+        .page {
+            width: 100%;
+            max-width: 800px;
+            min-height: 100vh;
+            margin: 0 auto;
+            position: relative;
+            padding: 25mm 40px;
+            background-color: #FFFFFF;
+            overflow: hidden;
+            border-bottom: 1px solid #F0F0F0;
+            box-shadow: var(--luxury-shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        /* Cover Page */
+        .cover {
+            background-color: var(--bg-matte);
+            color: var(--text-light);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .cover-inner {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .zad-logo-luxury {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            font-size: 55pt;
+            letter-spacing: 24px;
+            color: var(--text-light);
+            text-indent: 24px; 
+            margin: 0 0 15px 0;
+            line-height: 1;
+            text-transform: uppercase;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .cover-gold-line {
+            width: 60px;
+            height: 1px;
+            background-color: var(--gold-champagne);
+            margin: 30px 0;
+        }
+
+        .cover-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            font-size: 11pt;
+            letter-spacing: 6px;
+            color: var(--gold-champagne);
+            text-transform: uppercase;
+            margin-bottom: 35px;
+        }
+
+        .cover-tagline {
+            font-size: 15pt;
+            font-weight: 300;
+            color: var(--text-muted);
+            max-width: 85%;
+            margin: 0 auto;
+        }
+
+        /* Inside Pages */
+        .inner-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            font-size: 24pt;
+            letter-spacing: 14px;
+            text-indent: 14px;
+            color: var(--primary-dark);
+            text-align: center;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-weight: 700;
+            font-size: 24pt;
+            color: var(--primary-dark);
+            margin: 0 0 10px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title p {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 400;
+            font-size: 9.5pt;
+            color: var(--gold-champagne);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .luxury-blockquote {
+            border-right: 4px solid var(--gold-champagne);
+            padding: 15px 25px 15px 0;
+            margin: 35px 0;
+            font-size: 13.5pt;
+            font-weight: 600;
+            color: var(--primary-dark);
+            background-color: #FAF9F6;
+        }
+
+        .editorial-text {
+            font-size: 12pt;
+            color: #3A3A3A;
+            text-align: justify;
+            margin-bottom: 35px;
+        }
+
+        .exclusive-banner {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 30px;
+            margin-top: auto;
+            text-align: center;
+            border-right: 4px solid var(--gold-champagne);
+        }
+
+        .exclusive-banner h3 {
+            color: var(--gold-champagne);
+            font-size: 14pt;
+            margin: 0 0 10px 0;
+            font-weight: 700;
+        }
+
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+
+        .pricing-table th {
+            border-bottom: 2px solid var(--primary-dark);
+            padding: 15px 10px;
+            text-align: right;
+            font-size: 11pt;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .pricing-table td {
+            padding: 18px 10px;
+            border-bottom: 1px solid #EEEEEE;
+            font-size: 11.5pt;
+        }
+
+        .price-style {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 14pt;
+            text-align: left;
+        }
+
+        .features-clean-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            margin-top: 20px;
+        }
+
+        .feature-item {
+            border-bottom: 1px solid #EEEEEE;
+            padding-bottom: 20px;
+        }
+
+        .feature-item h4 {
+            font-size: 13pt;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin: 0 0 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .feature-item h4 span {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 8pt;
+            font-weight: 400;
+            color: var(--gold-champagne);
+            letter-spacing: 1px;
+        }
+
+        .palette-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+
+        .palette-box {
+            width: 18%;
+            text-align: center;
+        }
+
+        .color-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            margin: 0 auto 12px auto;
+            border: 1px solid rgba(0,0,0,0.06);
+            box-shadow: inset 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        .size-strip {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid var(--primary-dark);
+            border-bottom: 1px solid var(--primary-dark);
+            margin-top: 30px;
+            padding: 18px 0;
+        }
+
+        .size-unit {
+            flex: 1;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13pt;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .size-unit span {
+            display: block;
+            font-family: 'Cairo', sans-serif;
+            font-size: 8.5pt;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .page-number {
+            position: absolute;
+            bottom: 10mm;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9pt;
+            color: var(--gold-champagne);
+        }
+
+        /* تعديل حجم زر الشراء العائم ليكون أصغر وأرقى ولا يحجب الواجهة */
+        .floating-side-btn {
+            position: fixed;       
+            bottom: 25px;          
+            left: 25px;            
+            background-color: var(--primary-dark); 
+            color: var(--gold-champagne);        
+            border: 1px solid var(--gold-champagne);
+            padding: 10px 22px;
+            font-size: 13.5px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 50px;   
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25); 
+            z-index: 99999;        
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            direction: rtl;
+        }
+
+        .floating-side-btn:hover {
+            background-color: var(--gold-champagne);
+            color: var(--primary-dark);
+            transform: translateY(-3px); 
+            box-shadow: 0 15px 30px rgba(223, 186, 115, 0.25);
+        }
+
+        /* نافذة طلب الشراء المنبثقة */
+        .modal-overlay {
+            display: none; 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 100000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(6px); 
+        }
+
+        .modal-content {
+            background-color: #FFFFFF;
+            width: 94%;
+            max-width: 460px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            border-radius: 6px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+            position: relative;
+            box-sizing: border-box;
+            animation: slideDown 0.35s ease-out;
+            text-align: right; 
+            direction: rtl;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 24px;
+            color: #999;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .close-btn:hover { color: var(--primary-dark); }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .modal-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            font-size: 22px;
+            letter-spacing: 10px;
+            margin: 0 0 8px 0;
+            color: #1A1A1A;
+            text-indent: 10px;
+        }
+        .modal-header hr {
+            width: 35px;
+            border: none;
+            height: 1px;
+            background-color: #DFBA73;
+            margin: 0 auto 10px auto;
+        }
+        .modal-header h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0 0 5px 0;
+            color: #1A1A1A;
+        }
+        .modal-header p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            color: #DFBA73;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        .form-group { margin-bottom: 16px; }
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 6px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #E5E5E5;
+            background-color: #FAFAFA;
+            font-family: 'Cairo', sans-serif;
+            font-size: 13px;
+            color: #222;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+        .form-control:focus {
+            border-color: #DFBA73;
+            background-color: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(223, 186, 115, 0.08);
+        }
+
+        .row { display: flex; gap: 12px; }
+        .col { flex: 1; }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--primary-dark);
+            color: var(--gold-champagne);
+            border: 1px solid var(--gold-champagne);
+            padding: 12px;
+            font-size: 14.5px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+            border-radius: 4px;
+        }
+        .submit-btn:hover {
+            background-color: #000000;
+            color: var(--gold-hover);
+            border-color: var(--gold-hover);
+        }
+        
+        /* تحسينات متجاورة شاملة لتوافق تام مع كافة الهواتف والشاشات */
+        @media (max-width: 768px) {
+            .page {
+                padding: 15mm 20px;
+                min-height: auto;
+            }
+            .zad-logo-luxury { font-size: 36pt; letter-spacing: 12px; text-indent: 12px; }
+            .inner-logo { font-size: 18pt; letter-spacing: 8px; text-indent: 8px; margin-bottom: 25px; }
+            .section-title h2 { font-size: 18pt; }
+            .features-clean-grid { grid-template-columns: 1fr; gap: 20px; }
+            .palette-container { flex-wrap: wrap; gap: 15px; justify-content: center; }
+            .palette-box { width: 28%; min-width: 80px; }
+            .color-circle { width: 44px; height: 44px; }
+            .size-strip { padding: 12px 0; }
+            .size-unit { font-size: 11pt; }
+            
+            /* الحفاظ على الكبسولة العائمة صغيرة وثابتة أسفل اليسار على الهاتف دون حجب */
+            .floating-side-btn {
+                bottom: 15px;
+                left: 15px;
+                font-size: 12px;
+                padding: 8px 16px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .palette-box { width: 40%; }
+            .size-strip { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+            .size-unit { border: 1px solid #EEE; padding: 6px; }
+        }
+
+        @media print {
+            .floating-side-btn, .modal-overlay {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page cover">
+        <div class="cover-inner">
+            <h1 class="zad-logo-luxury">ZAD</h1>
+            <div class="cover-subtitle">Premium Medical Apparel</div>
+            <div class="cover-gold-line"></div>
+            <p class="cover-tagline">أكثر من مجرد زي طبي.. درعك الأنيق في ساحة العناية والتميز المهني الفاخر.</p>
+        </div>
+    </div>
+
+    <div class="page">
+        <div class="inner-logo">ZAD</div>
+        <div class="section-title">
+            <h2>فلسفة الأداء والفخامة</h2>
+            <p>The Brand Essence</p>
+        </div>
+        <div class="luxury-blockquote">
+            "لم نبتكر تصاميم عادية، بل صغنا في دار ZAD هيبةً تليق بمكانتك الاستثنائية؛ لتختبر الفارق الحقيقي في الجودة والمظهر من اللمسة الأولى."
+        </div>
+        <p class="editorial-text">
+            مجموعة أزياء <strong>ZAD</strong> الفاخرة مصممة خصيصاً لنخبة من الكوادر الطبية. نعتمد على بنية هندسية متطورة تدمج بسلاسة تامة بين الأناقة الراقية والراحة المطلقة، مستعينين بأقمشة فاخرة معالجة كيميائياً ضد الانكماش والوبرة لتدوم القطعة برونقها الكامل لأطول فترة ممكنة.
+        </p>
+        <div class="exclusive-banner">
+            <h3>✨ حقيبة الغبار الفاخرة (ZAD Dustbag) ✨</h3>
+            <p>تكريماً لعملائنا، عند اقتناء العرض المتكامل (بالطو طبي + اسكراب)، تحصل على حقيبة الحفظ الفاخرة من ZAD مجاناً.</p>
+        </div>
+    </div>
+
+    <div class="page">
+        <div class="inner-logo">ZAD</div>
+        <div class="section-title">
+            <h2>دليل الاستثمار والقطع</h2>
+            <p>Collection Pricing</p>
+        </div>
+        <table class="pricing-table">
+            <thead>
+                <tr>
+                    <th style="width: 40%;">القطعة الفاخرة</th>
+                    <th style="width: 40%;">النسيج والتقنية</th>
+                    <th style="width: 20%; text-align: left;">الاستثمار</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>بالطو طبي فاخر</strong><br><small style="color: var(--text-muted);">Lab Coat - Premium</small></td>
+                    <td>جبردين مستورد عالي الكثافة ونقي</td>
+                    <td class="price-style">100 EGP</td>
+                </tr>
+                <tr>
+                    <td><strong>بالطو طبي فائق الانسيابية</strong><br><small style="color: var(--text-muted);">Lab Coat - Standard Flow</small></td>
+                    <td>نسيج فاخر مقاوم للتجعد</td>
+                    <td class="price-style">100 EGP</td>
+                </tr>
+                <tr>
+                    <td><strong>اسكراب ذكي كلاسيكي</strong><br><small style="color: var(--text-muted);">Smart Scrub - Classic</small></td>
+                    <td>هندسة حركية وقصة مريحة للغاية</td>
+                    <td class="price-style">100 EGP</td>
+                </tr>
+                <tr>
+                    <td><strong>اسكراب الدرع النانوي</strong><br><small style="color: var(--text-muted);">Nano-Shield Scrub</small></td>
+                    <td>معالجة النانو المتقدمة الطاردة للبقع</td>
+                    <td class="price-style">100 EGP</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="page">
+        <div class="inner-logo">ZAD</div>
+        <div class="section-title">
+            <h2>هندسة الهيبة: البالطو الاحترافي</h2>
+            <p>The Architect of Trust</p>
+        </div>
+        <p class="editorial-text" style="text-align: center; font-size: 12pt; max-width: 90%; margin: 0 auto 30px auto;">
+            مدعوم بتقنية <span style="color: var(--gold-champagne); font-weight: 600;">Softex Tech</span> الفاخرة، صُمم هذا البالطو ليجمع الملمس الانسيابي الحريري مع القوام المؤسسي الصارم.
+        </p>
+        <div class="features-clean-grid">
+            <div class="feature-item">
+                <h4>الياقة المتحولة <span>Collar Design</span></h4>
+                <p>ابتكار ذكي يسمح لك بتعديل نمط الياقة بلمسة واحدة؛ لتتحول بسلاسة من المظهر الكلاسيكي الرسمي للياقة إلى نمط "الماندرين" العصري.</p>
+            </div>
+            <div class="feature-item">
+                <h4>الأساور المخفية <span>Hidden Cuffs</span></h4>
+                <p>أساور مطاطية مرنة مدمجة بذكاء داخل أطراف الأكمام لضمان ثبات كامل وتوفير حماية إضافية تامة للذراعين.</p>
+            </div>
+            <div class="feature-item">
+                <h4>Engineering <span>Slim-Fit Shape</span></h4>
+                <p>تفصيل متقن يمنح الجسد مظهراً متناسقاً وممشوقاً، مدعوماً بجيوب جانبية مدروسة تمنع التضخم للحفاظ على المظهر الانسيابي.</p>
+            </div>
+            <div class="feature-item">
+                <h4>الأكواع المدعمة <span>Reinforced Elbows</span></h4>
+                <p>إضافة دعامات نسيجية متينة ومخفية بعناية عند المرفقين لحماية البالطو من الاحتكاك المستمر، مما يطيل عمره الافتراضي.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="page">
+        <div class="inner-logo">ZAD</div>
+        <div class="section-title">
+            <h2>اسكراب الدرع الذكي</h2>
+            <p>The Kinetic Shield</p>
+        </div>
+        <div class="features-clean-grid" style="grid-template-columns: 1fr; gap: 20px;">
+            <div class="feature-item" style="background-color: #FAFAFA; padding: 20px; border-right: 3px solid var(--primary-dark);">
+                <h4>تكنولوجيا حماية النانو (Nano-Coating) <span>Exclusive Tech</span></h4>
+                <p><strong>حصرية لإصدارات ZAD:</strong> نسيج معزز بطبقة نانوية غير مرئية توفر حماية فائقة وطاردة بالكامل للسوائل، قطرات الدم، بقع البيتادين المركزة، والكلور.</p>
+            </div>
+            <div class="feature-item">
+                <h4>مثلث الحركة الديناميكي (Motion Gusset) <span>180° Mobility</span></h4>
+                <p>تصميم مبتكر بدمج قطعة نسيج مرنة رباعية الاتجاهات أسفل الإبطين، تتيح لك حرية حركة كاملة لرفع الذراعين بزاوية 180 درجة كاملة دون التسبب في شد الاسكراب.</p>
+            </div>
+            <div class="feature-item">
+                <h4>الهيكل الهجين وطيات التمدد <span>Pure Comfort</span></h4>
+                <p>دمج هندسي ذكي لقصة الأكتاف الممتدة لتقليل الضغط حول الرقبة، مع طيات ظهرية مخفية تفتح ديناميكياً لتمنحك امتداداً مريحاً عند الانحناء.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="page">
+        <div class="inner-logo">ZAD</div>
+        <div class="section-title">
+            <h2>لوحة الألوان والمقاسات العالمية</h2>
+            <p>The Tailored Splendor</p>
+        </div>
+        <div class="palette-container">
+            <div class="palette-box"><div class="color-circle" style="background-color: #121E2C;"></div><h5>كحلي داكن</h5><p>Deep Navy</p></div>
+            <div class="palette-box"><div class="color-circle" style="background-color: #4A1521;"></div><h5>برجندي غني</h5><p>Rich Burgundy</p></div>
+            <div class="palette-box"><div class="color-circle" style="background-color: #0E5E63;"></div><h5>جنزاري فاخر</h5><p>Teal Blue</p></div>
+            <div class="palette-box"><div class="color-circle" style="background-color: #4F555A;"></div><h5>رمادي مودرن</h5><p>Modern Grey</p></div>
+            <div class="palette-box"><div class="color-circle" style="background-color: #1A1A1A;"></div><h5>أسود ملكي</h5><p>Royal Black</p></div>
+        </div>
+        <h3 style="margin-top: 40px; text-align: center; color: var(--primary-dark); font-weight: 700; font-size: 14pt;">المقاسات المدروسة (Engineered Sizing)</h3>
+        <div class="size-strip">
+            <div class="size-unit">S <span>Small</span></div>
+            <div class="size-unit">M <span>Medium</span></div>
+            <div class="size-unit">L <span>Large</span></div>
+            <div class="size-unit">XL <span>X-Large</span></div>
+            <div class="size-unit">XXL <span>2X-Large</span></div>
+            <div class="size-unit">XXXL <span>3X-Large</span></div>
+        </div>
+
+        <div style="margin-top: 50px; text-align: center;">
+            <p style="font-size: 8.5pt; font-family: 'Montserrat', sans-serif; letter-spacing: 2px; color: var(--text-muted);">REDEFINING MEDICAL EXCELLENCE • ZAD © 2026</p>
+        </div>
+    </div>
+
+    <button class="floating-side-btn" onclick="openModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        شراء من ZAD
+    </button>
+
+    <div id="zadModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            
+            <div class="modal-header">
+                <h2>Z A D</h2>
+                <hr>
+                <h3>طلب شراء مخصص</h3>
+                <p>CUSTOM PURCHASE REQUEST</p>
+            </div>
+
+            <form id="orderForm" onsubmit="sendToWhatsApp(event)">
+                <div class="form-group">
+                    <label>الاسم الكريم</label>
+                    <input type="text" id="custName" class="form-control" placeholder="اكتب اسمك بالكامل" required>
+                </div>
+
+                <div class="form-group">
+                    <label>رقم الهاتف / واتساب</label>
+                    <input type="tel" id="custPhone" class="form-control" placeholder="01xxxxxxxxx" required>
+                </div>
+
+                <div class="form-group">
+                    <label>القطعة المطلوبة</label>
+                    <select id="custProduct" class="form-control" required>
+                        <option value="" disabled selected>اختر القطعة الفاخرة</option>
+                        <option value="بالطو طبي فاخر">بالطو طبي فاخر (100 جنيه)</option>
+                        <option value="بالطو طبي فائق الانسيابية">بالطو طبي فائق الانسيابية (100 جنيه)</option>
+                        <option value="اسكراب ذكي كلاسيكي">اسكراب ذكي كلاسيكي (100 جنيه)</option>
+                        <option value="اسكراب الدرع النانوي">اسكراب الدرع النانوي (100 جنيه)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>نوع التصميم</label>
+                    <select id="custGender" class="form-control" required>
+                        <option value="" disabled selected>اختر (رجالي / نسائي)</option>
+                        <option value="رجالي">رجالي (Men Collection)</option>
+                        <option value="نسائي">نسائي (Women Collection)</option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <div class="form-group col">
+                        <label>اللون</label>
+                        <select id="custColor" class="form-control" required>
+                            <option value="" disabled selected>اللون</option>
+                            <option value="كحلي داكن">كحلي داكن</option>
+                            <option value="برجندي غني">برجندي غني</option>
+                            <option value="جنزاري فاخر">جنزاري فاخر</option>
+                            <option value="رمادي مودرن">رمادي مودرن</option>
+                            <option value="أسود ملكي">أسود ملكي</option>
+                        </select>
+                    </div>
+                    <div class="form-group col">
+                        <label>المقاس</label>
+                        <select id="custSize" class="form-control" required>
+                            <option value="" disabled selected>المقاس</option>
+                            <option value="S">S</option>
+                            <option value="M">M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                            <option value="XXL">XXL</option>
+                            <option value="XXXL">XXXL</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>ملاحظات إضافية (اختياري)</label>
+                    <textarea id="custNotes" class="form-control" rows="2" placeholder="أي تفاصيل إضافية أو طلبات خاصة..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">إرسال الطلب عبر الواتساب</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openModal() {
+            document.getElementById('zadModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeModal() {
+            document.getElementById('zadModal').style.display = 'none';
+            document.body.style.overflow = 'auto'; 
+        }
+
+        window.onclick = function(event) {
+            var modal = document.getElementById('zadModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+
+            let name = document.getElementById('custName').value;
+            let phone = document.getElementById('custPhone').value;
+            let product = document.getElementById('custProduct').value;
+            let gender = document.getElementById('custGender').value;
+            let color = document.getElementById('custColor').value;
+            let size = document.getElementById('custSize').value;
+            let notes = document.getElementById('custNotes').value;
+
+            let whatsappNum = "201018644610";
+
+            let text = `*طلب شراء مخصص جديد - ZAD* %0A%0A`;
+            text += `👤 *الاسم:* ${name} %0A`;
+            text += `📱 *الهاتف:* ${phone} %0A`;
+            text += `🛍️ *القطعة:* ${product} (100 جنيه) %0A`;
+            text += `🧑‍🤝‍🧑 *النوع:* ${gender} %0A`;
+            text += `🎨 *اللون:* ${color} %0A`;
+            text += `📏 *المقاس:* ${size} %0A`;
+            if(notes) {
+                text += `📝 *ملاحظات إضافية:* ${notes} %0A`;
+            }
+
+            window.open(`https://api.whatsapp.com/send?phone=${whatsappNum}&text=${text}`, "_blank");
+        }
+    </script>
+</body>
+</html>
