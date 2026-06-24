@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAD | فخامة الأزياء الطبية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0a; --bg-section: #fafafa; --bg-card: #ffffff;
+            --primary: #1a1a1a; --gold: #c9a96e; --gold-light: #e8d5a3; --gold-dark: #a88b4a;
+            --text: #222; --text-light: #666; --text-muted: #999; --border: #e5e5e5;
+            --shadow: 0 4px 20px rgba(0,0,0,0.06); --shadow-hover: 0 12px 40px rgba(0,0,0,0.12);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Cairo', sans-serif; background: #fff; color: var(--text); line-height: 1.7; overflow-x: hidden; }
+
+        /* NAV */
+        .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); transition: var(--transition); }
+        .navbar.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+        .nav-container { max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+        .logo { font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 28px; letter-spacing: 8px; color: var(--primary); text-decoration: none; cursor: pointer; }
+        .nav-links { display: flex; gap: 40px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text); font-size: 14px; font-weight: 600; position: relative; padding: 8px 0; cursor: pointer; transition: var(--transition); }
+        .nav-links a::after { content: ''; position: absolute; bottom: 0; right: 0; width: 0; height: 2px; background: var(--gold); transition: var(--transition); }
+        .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-actions { display: flex; align-items: center; gap: 20px; }
+        .cart-btn { position: relative; background: none; border: none; cursor: pointer; padding: 8px; }
+        .cart-btn svg { width: 24px; height: 24px; stroke: var(--primary); }
+        .cart-count { position: absolute; top: 0; left: 0; background: var(--gold); color: white; font-size: 10px; font-weight: 700; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .mobile-menu-btn { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+
+        /* SECTIONS */
+        .section { display: none; min-height: 100vh; padding-top: 72px; animation: fadeIn 0.5s ease; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* HERO */
+        .hero { min-height: calc(100vh - 72px); background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0d0d0d 100%); display: flex; align-items: center; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: -50%; right: -20%; width: 800px; height: 800px; background: radial-gradient(circle, rgba(201,169,110,0.08) 0%, transparent 70%); border-radius: 50%; }
+        .hero-container { max-width: 1280px; margin: 0 auto; padding: 60px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+        .hero-content h1 { font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 64px; color: #fff; letter-spacing: 12px; margin-bottom: 20px; line-height: 1.1; }
+        .hero-content .subtitle { color: var(--gold); font-size: 14px; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 24px; font-weight: 500; }
+        .hero-content p { color: rgba(255,255,255,0.7); font-size: 18px; line-height: 1.9; margin-bottom: 40px; max-width: 480px; }
+        .hero-btns { display: flex; gap: 16px; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px; font-family: 'Cairo', sans-serif; font-size: 15px; font-weight: 700; border-radius: 4px; cursor: pointer; transition: var(--transition); text-decoration: none; border: none; }
+        .btn-primary { background: var(--gold); color: var(--primary); }
+        .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,169,110,0.3); }
+        .btn-outline { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+        .btn-outline:hover { background: var(--gold); color: var(--primary); }
+        .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+        .product-showcase { width: 400px; height: 500px; background: linear-gradient(145deg, #1a1a1a, #2a2a2a); border-radius: 8px; border: 1px solid rgba(201,169,110,0.2); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .product-showcase::before { content: 'ZAD'; font-family: 'Montserrat', sans-serif; font-size: 80px; font-weight: 300; color: rgba(201,169,110,0.1); letter-spacing: 20px; }
+        .product-showcase::after { content: 'PREMIUM MEDICAL'; position: absolute; bottom: 40px; font-size: 12px; letter-spacing: 6px; color: var(--gold); opacity: 0.6; }
+        .floating-badge { position: absolute; background: var(--gold); color: var(--primary); padding: 12px 20px; border-radius: 4px; font-weight: 700; font-size: 13px; box-shadow: 0 10px 30px rgba(201,169,110,0.3); }
+        .badge-1 { top: 20px; left: -20px; animation: float 3s ease-in-out infinite; }
+        .badge-2 { bottom: 60px; right: -30px; animation: float 3s ease-in-out infinite 1s; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        /* OFFERS */
+        .offers-bar { background: var(--primary); padding: 16px 0; text-align: center; overflow: hidden; }
+        .offers-track { display: flex; gap: 60px; animation: scroll 20s linear infinite; white-space: nowrap; }
+        .offers-track span { color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: 2px; }
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* SECTION HEADER */
+        .products-section, .blog-section, .contact-section { padding: 80px 24px; }
+        .products-section, .blog-section { background: var(--bg-section); }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 36px; font-weight: 800; color: var(--primary); margin-bottom: 12px; }
+        .section-header p { color: var(--text-light); font-size: 15px; }
+        .gold-line { width: 50px; height: 2px; background: var(--gold); margin: 16px auto; }
+
+        /* PRODUCTS */
+        .products-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+        .product-card { background: var(--bg-card); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); cursor: pointer; border: 1px solid var(--border); }
+        .product-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); border-color: var(--gold); }
+        .product-image { height: 280px; background: linear-gradient(135deg, #f5f5f5, #eaeaea); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .product-image .placeholder-text { font-family: 'Montserrat', sans-serif; font-size: 48px; font-weight: 300; color: rgba(0,0,0,0.08); letter-spacing: 8px; }
+        .product-badge { position: absolute; top: 16px; right: 16px; background: var(--gold); color: white; padding: 6px 14px; border-radius: 4px; font-size: 12px; font-weight: 700; }
+        .product-info { padding: 24px; }
+        .product-info h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--primary); }
+        .product-info .desc { font-size: 13px; color: var(--text-light); margin-bottom: 16px; line-height: 1.6; }
+        .product-meta { display: flex; justify-content: space-between; align-items: center; }
+        .product-price { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 700; color: var(--gold-dark); }
+        .product-price span { font-size: 13px; color: var(--text-muted); text-decoration: line-through; margin-right: 8px; }
+        .add-cart-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--primary); border: none; color: var(--gold); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+        .add-cart-btn:hover { background: var(--gold); color: var(--primary); transform: scale(1.1); }
+
+        /* DETAIL */
+        .product-detail { padding: 60px 24px; max-width: 1280px; margin: 0 auto; }
+        .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+        .detail-gallery { background: linear-gradient(135deg, #f8f8f8, #f0f0f0); border-radius: 12px; height: 560px; display: flex; align-items: center; justify-content: center; position: relative; border: 1px solid var(--border); }
+        .detail-gallery .placeholder-text { font-family: 'Montserrat', sans-serif; font-size: 80px; font-weight: 300; color: rgba(0,0,0,0.06); letter-spacing: 16px; }
+        .detail-content h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; }
+        .detail-content .subtitle { color: var(--gold); font-size: 14px; letter-spacing: 2px; margin-bottom: 20px; }
+        .detail-price { font-family: 'Montserrat', sans-serif; font-size: 32px; font-weight: 700; color: var(--gold-dark); margin-bottom: 24px; }
+        .detail-desc { color: var(--text-light); line-height: 1.9; margin-bottom: 32px; font-size: 15px; }
+        .detail-section { margin-bottom: 28px; }
+        .detail-section h4 { font-size: 14px; font-weight: 700; margin-bottom: 12px; color: var(--primary); }
+        .color-options { display: flex; gap: 12px; }
+        .color-option { width: 36px; height: 36px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: var(--transition); position: relative; }
+        .color-option:hover, .color-option.active { border-color: var(--gold); transform: scale(1.15); }
+        .color-option.active::after { content: '✓'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 14px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+        .size-options { display: flex; gap: 10px; flex-wrap: wrap; }
+        .size-option { min-width: 48px; padding: 10px 16px; border: 1px solid var(--border); border-radius: 4px; text-align: center; cursor: pointer; font-weight: 600; font-size: 14px; transition: var(--transition); background: white; }
+        .size-option:hover, .size-option.active { border-color: var(--gold); background: var(--gold); color: white; }
+        .detail-actions { display: flex; gap: 16px; margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--border); }
+        .detail-actions .btn { flex: 1; justify-content: center; }
+        .features-list { margin-top: 40px; padding: 24px; background: var(--bg-section); border-radius: 8px; }
+        .features-list h4 { font-size: 16px; margin-bottom: 16px; }
+        .features-list ul { list-style: none; }
+        .features-list li { padding: 10px 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; font-size: 14px; }
+        .features-list li:last-child { border-bottom: none; }
+        .features-list li::before { content: '✦'; color: var(--gold); font-weight: 700; }
+
+        /* CONTACT */
+        .contact-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+        .contact-info h2 { font-size: 32px; margin-bottom: 16px; }
+        .contact-info > p { color: var(--text-light); margin-bottom: 40px; line-height: 1.8; }
+        .contact-card { display: flex; align-items: flex-start; gap: 20px; padding: 24px; background: white; border-radius: 8px; margin-bottom: 16px; box-shadow: var(--shadow); border: 1px solid var(--border); transition: var(--transition); }
+        .contact-card:hover { transform: translateX(-8px); border-color: var(--gold); }
+        .contact-icon { width: 48px; height: 48px; background: var(--bg-section); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 20px; flex-shrink: 0; }
+        .contact-card h4 { font-size: 16px; margin-bottom: 4px; }
+        .contact-card p { color: var(--text-light); font-size: 14px; }
+        .contact-card a { color: var(--gold-dark); text-decoration: none; font-weight: 600; }
+        .contact-form { background: white; padding: 40px; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: var(--primary); }
+        .form-control { width: 100%; padding: 14px 16px; border: 1px solid var(--border); border-radius: 6px; font-family: 'Cairo', sans-serif; font-size: 14px; transition: var(--transition); background: #fafafa; }
+        .form-control:focus { outline: none; border-color: var(--gold); background: white; box-shadow: 0 0 0 3px rgba(201,169,110,0.1); }
+        textarea.form-control { resize: vertical; min-height: 120px; }
+
+        /* BLOG */
+        .blog-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 30px; }
+        .blog-card { background: white; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); border: 1px solid var(--border); }
+        .blog-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+        .blog-image { height: 220px; background: linear-gradient(135deg, #e8e8e8, #d0d0d0); display: flex; align-items: center; justify-content: center; }
+        .blog-image span { font-family: 'Montserrat', sans-serif; font-size: 14px; color: rgba(0,0,0,0.2); letter-spacing: 4px; }
+        .blog-content { padding: 28px; }
+        .blog-tag { display: inline-block; background: rgba(201,169,110,0.1); color: var(--gold-dark); padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 600; margin-bottom: 12px; }
+        .blog-content h3 { font-size: 18px; font-weight: 700; margin-bottom: 12px; line-height: 1.5; }
+        .blog-content p { color: var(--text-light); font-size: 14px; line-height: 1.8; margin-bottom: 16px; }
+        .blog-meta { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--border); }
+        .blog-date { font-size: 12px; color: var(--text-muted); }
+        .read-more { color: var(--gold-dark); font-size: 13px; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 4px; }
+
+        /* CART */
+        .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; opacity: 0; visibility: hidden; transition: var(--transition); }
+        .cart-overlay.open { opacity: 1; visibility: visible; }
+        .cart-sidebar { position: fixed; top: 0; right: -420px; width: 420px; max-width: 100%; height: 100%; background: white; z-index: 2001; transition: var(--transition); display: flex; flex-direction: column; }
+        .cart-sidebar.open { right: 0; }
+        .cart-header { padding: 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .cart-header h3 { font-size: 18px; font-weight: 700; }
+        .close-cart { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-muted); }
+        .cart-items { flex: 1; overflow-y: auto; padding: 24px; }
+        .cart-empty { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+        .cart-empty svg { width: 64px; height: 64px; stroke: var(--border); margin-bottom: 16px; }
+        .cart-item { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+        .cart-item-img { width: 80px; height: 80px; background: var(--bg-section); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--text-muted); flex-shrink: 0; }
+        .cart-item-info { flex: 1; }
+        .cart-item-info h4 { font-size: 14px; margin-bottom: 4px; }
+        .cart-item-info p { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+        .cart-item-price { font-weight: 700; color: var(--gold-dark); }
+        .remove-item { background: none; border: none; color: #e74c3c; cursor: pointer; font-size: 12px; padding: 4px; }
+        .cart-footer { padding: 24px; border-top: 1px solid var(--border); background: var(--bg-section); }
+        .cart-total { display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 18px; font-weight: 700; }
+        .cart-total span:last-child { font-family: 'Montserrat', sans-serif; color: var(--gold-dark); }
+        .checkout-btn { width: 100%; padding: 16px; background: var(--primary); color: var(--gold); border: none; border-radius: 6px; font-family: 'Cairo', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer; transition: var(--transition); }
+        .checkout-btn:hover { background: var(--gold); color: var(--primary); }
+
+        /* FOOTER */
+        .footer { background: var(--primary); color: white; padding: 60px 24px 24px; }
+        .footer-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-brand .logo { color: white; margin-bottom: 16px; display: inline-block; }
+        .footer-brand p { color: rgba(255,255,255,0.6); font-size: 14px; line-height: 1.8; }
+        .footer-col h4 { color: var(--gold); font-size: 14px; margin-bottom: 20px; letter-spacing: 2px; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; transition: var(--transition); cursor: pointer; }
+        .footer-col a:hover { color: var(--gold); }
+        .footer-bottom { max-width: 1280px; margin: 0 auto; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; }
+        .footer-bottom p { color: rgba(255,255,255,0.4); font-size: 13px; }
+        .social-links { display: flex; gap: 16px; }
+        .social-links a { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: var(--transition); }
+        .social-links a:hover { background: var(--gold); color: var(--primary); }
+
+        /* WHATSAPP */
+        .whatsapp-float { position: fixed; bottom: 24px; left: 24px; width: 56px; height: 56px; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,0.3); z-index: 1500; transition: var(--transition); }
+        .whatsapp-float:hover { transform: scale(1.1) rotate(-5deg); box-shadow: 0 6px 30px rgba(37,211,102,0.4); }
+
+        /* TOAST */
+        .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--primary); color: var(--gold); padding: 16px 32px; border-radius: 8px; font-weight: 600; font-size: 14px; z-index: 3000; opacity: 0; transition: var(--transition); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        /* MOBILE MENU */
+        .mobile-menu { position: fixed; top: 0; right: -100%; width: 80%; max-width: 320px; height: 100%; background: white; z-index: 2002; padding: 80px 32px 32px; transition: var(--transition); box-shadow: -10px 0 30px rgba(0,0,0,0.1); }
+        .mobile-menu.open { right: 0; }
+        .mobile-menu a { display: block; padding: 16px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--primary); font-weight: 600; font-size: 16px; }
+        .mobile-menu a.active { color: var(--gold); }
+        .mobile-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2001; opacity: 0; visibility: hidden; transition: var(--transition); }
+        .mobile-overlay.open { opacity: 1; visibility: visible; }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .hero-container { grid-template-columns: 1fr; text-align: center; }
+            .hero-content p { margin: 0 auto 40px; }
+            .hero-btns { justify-content: center; }
+            .hero-visual { display: none; }
+            .detail-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero-content h1 { font-size: 40px; }
+            .products-grid { grid-template-columns: 1fr; }
+            .blog-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+            .cart-sidebar { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a class="logo" onclick="goTo('home')">ZAD</a>
+            <ul class="nav-links">
+                <li><a onclick="goTo('home')" class="active" data-page="home">الرئيسية</a></li>
+                <li><a onclick="goTo('products')" data-page="products">المنتجات</a></li>
+                <li><a onclick="goTo('blog')" data-page="blog">المدونة</a></li>
+                <li><a onclick="goTo('contact')" data-page="contact">اتصل بنا</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="cart-btn" onclick="toggleCart()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <a onclick="goTo('home'); toggleMobileMenu()" data-page="home">الرئيسية</a>
+        <a onclick="goTo('products'); toggleMobileMenu()" data-page="products">المنتجات</a>
+        <a onclick="goTo('blog'); toggleMobileMenu()" data-page="blog">المدونة</a>
+        <a onclick="goTo('contact'); toggleMobileMenu()" data-page="contact">اتصل بنا</a>
+    </div>
+
+    <!-- HOME -->
+    <section class="section active" id="home">
+        <div class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="subtitle">Premium Medical Apparel</div>
+                    <h1>ZAD</h1>
+                    <p>أكثر من مجرد زي طبي.. درعك الأنيق في ساحة العناية. اكتشف تشكيلة فاخرة تجمع بين الأناقة الراقية والراحة المطلقة.</p>
+                    <div class="hero-btns">
+                        <a class="btn btn-primary" onclick="goTo('products')">
+                            <span>تصفح المنتجات</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                        <a class="btn btn-outline" onclick="goTo('contact')">تواصل معنا</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="product-showcase"></div>
+                    <div class="floating-badge badge-1">✦ جودة فاخرة</div>
+                    <div class="floating-badge badge-2">✦ تقنية نانو</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="offers-bar">
+            <div class="offers-track">
+                <span>✦ شحن مجاني للطلبات فوق 500 جنيه</span>
+                <span>✦ حقيبة حفظ فاخرة مجانية مع العرض المتكامل</span>
+                <span>✦ ضمان جودة 30 يوماً</span>
+                <span>✦ تقنية نانو الطاردة للبقع حصرية من ZAD</span>
+                <span>✦ شحن مجاني للطلبات فوق 500 جنيه</span>
+                <span>✦ حقيبة حفظ فاخرة مجانية مع العرض المتكامل</span>
+                <span>✦ ضمان جودة 30 يوماً</span>
+                <span>✦ تقنية نانو الطاردة للبقع حصرية من ZAD</span>
+            </div>
+        </div>
+
+        <div class="products-section">
+            <div class="section-header">
+                <h2>المنتجات المميزة</h2>
+                <div class="gold-line"></div>
+                <p>تشكيلة مختارة بعناية من أرقى الأزياء الطبية الفاخرة</p>
+            </div>
+            <div class="products-grid" id="featuredProducts"></div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="section" id="products">
+        <div class="products-section" style="padding-top: 100px;">
+            <div class="section-header">
+                <h2>جميع المنتجات</h2>
+                <div class="gold-line"></div>
+                <p>اختر القطعة التي تليق بمكانتك المهنية</p>
+            </div>
+            <div class="products-grid" id="allProducts"></div>
+        </div>
+    </section>
+
+    <!-- PRODUCT DETAIL -->
+    <section class="section" id="productDetail">
+        <div class="product-detail" id="detailContainer"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+        <div class="contact-section" style="padding-top: 100px;">
+            <div class="section-header">
+                <h2>اتصل بنا</h2>
+                <div class="gold-line"></div>
+                <p>نحن هنا لمساعدتك في اختيار القطعة المثالية</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2>تواصل مع ZAD</h2>
+                    <p>فريقنا جاهز للإجابة على استفساراتك ومساعدتك في اختيار المقاس واللون المناسب.</p>
+                    <div class="contact-card">
+                        <div class="contact-icon">📱</div>
+                        <div><h4>واتساب</h4><p>تواصل مباشر وسريع</p><a href="https://wa.me/201018644610" target="_blank">+20 101 864 4610</a></div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">📞</div>
+                        <div><h4>الهاتف</h4><p>متاح من 9 صباحاً حتى 9 مساءً</p><a href="tel:+201018644610">+20 101 864 4610</a></div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">✉️</div>
+                        <div><h4>البريد الإلكتروني</h4><p>نرد خلال 24 ساعة</p><a href="mailto:info@zad-medical.com">info@zad-medical.com</a></div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3 style="margin-bottom: 24px; font-size: 20px;">أرسل رسالتك</h3>
+                    <form onsubmit="handleContactSubmit(event)">
+                        <div class="form-group"><label>الاسم الكريم</label><input type="text" class="form-control" placeholder="اكتب اسمك" required></div>
+                        <div class="form-group"><label>رقم الهاتف</label><input type="tel" class="form-control" placeholder="01xxxxxxxxx" required></div>
+                        <div class="form-group"><label>البريد الإلكتروني</label><input type="email" class="form-control" placeholder="your@email.com"></div>
+                        <div class="form-group"><label>رسالتك</label><textarea class="form-control" placeholder="اكتب رسالتك هنا..." required></textarea></div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG -->
+    <section class="section" id="blog">
+        <div class="blog-section" style="padding-top: 100px;">
+            <div class="section-header">
+                <h2>المدونة</h2>
+                <div class="gold-line"></div>
+                <p>نصائح وإرشادات للعناية بزيك الطبي والتميز المهني</p>
+            </div>
+            <div class="blog-grid" id="blogGrid"></div>
+        </div>
+    </section>
+
+    <!-- CART SIDEBAR -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>🛍️ سلة المشتريات</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <p>السلة فارغة</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total"><span>الإجمالي</span><span id="cartTotal">0 جنيه</span></div>
+            <button class="checkout-btn" onclick="checkout()">إتمام الطلب عبر واتساب</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" onclick="goTo('home')">ZAD</a>
+                <p>نبتكر في دار ZAD هيبةً تليق بمكانتك الاستثنائية. نقدم أزياء طبية فاخرة تجمع بين الأناقة والراحة والحماية.</p>
+            </div>
+            <div class="footer-col">
+                <h4>القائمة</h4>
+                <ul>
+                    <li><a onclick="goTo('home')">الرئيسية</a></li>
+                    <li><a onclick="goTo('products')">المنتجات</a></li>
+                    <li><a onclick="goTo('blog')">المدونة</a></li>
+                    <li><a onclick="goTo('contact')">اتصل بنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>المنتجات</h4>
+                <ul>
+                    <li><a onclick="showProduct(0)">بالطو طبي فاخر</a></li>
+                    <li><a onclick="showProduct(1)">بالطو فائق الانسيابية</a></li>
+                    <li><a onclick="showProduct(2)">اسكراب ذكي كلاسيكي</a></li>
+                    <li><a onclick="showProduct(3)">اسكراب الدرع النانوي</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>تواصل</h4>
+                <ul>
+                    <li><a href="https://wa.me/201018644610" target="_blank">واتساب</a></li>
+                    <li><a href="tel:+201018644610">هاتف</a></li>
+                    <li><a href="mailto:info@zad-medical.com">بريد إلكتروني</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ZAD. جميع الحقوق محفوظة.</p>
+            <div class="social-links">
+                <a href="#" title="Facebook">f</a>
+                <a href="#" title="Instagram">i</a>
+                <a href="#" title="Twitter">t</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLOAT -->
+    <a href="https://wa.me/201018644610" class="whatsapp-float" target="_blank" title="تواصل عبر واتساب">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.134 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const products = [
+            { id: 0, name: "بالطو طبي فاخر", enName: "Lab Coat - Premium", price: 100, oldPrice: 150, desc: "جبردين مستورد عالي الكثافة ونقي، يمنحك مظهراً مهنياً فاخراً يليق بمكانتك.", fullDesc: "صُمم هذا البالطو الفاخر من أجود أنواع الجبردين المستورد عالي الكثافة، ليمنحك مظهراً مهنياً فاخراً يليق بمكانتك. يتميز بقصة Slim-Fit متقنة تمنح الجسد مظهراً متناسقاً وممشوقاً، مع ياقة متحولة تتيح لك التحول بين المظهر الكلاسيكي والماندرين العصري.", features: ["ياقة متحولة (كلاسيكي / ماندرين)", "أساور مخفية مطاطية", "قصة Slim-Fit متقنة", "أكواع مدعمة", "جيوب جانبية مدروسة"], colors: ["#121E2C", "#4A1521", "#0E5E63", "#4F555A", "#1A1A1A"], colorNames: ["كحلي داكن", "برجندي غني", "جنزاري فاخر", "رمادي مودرن", "أسود ملكي"], sizes: ["S", "M", "L", "XL", "XXL", "XXXL"], badge: "الأكثر مبيعاً", category: "labcoat" },
+            { id: 1, name: "بالطو طبي فائق الانسيابية", enName: "Lab Coat - Standard Flow", price: 100, oldPrice: 140, desc: "نسيج فاخر مقاوم للتجعد بتقنية Softex Tech، ملمس حريري وقوام مؤسسي.", fullDesc: "مدعوم بتقنية Softex Tech الفاخرة، يجمع هذا البالطو بين الملمس الانسيابي الحريري والقوام المؤسسي الصارم. نسيج مقاوم للتجعد يحافظ على مظهرك المهني طوال اليوم.", features: ["تقنية Softex Tech", "مقاوم للتجعد", "ملمس حريري", "تصميم انسيابي", "سهولة العناية"], colors: ["#121E2C", "#4A1521", "#0E5E63", "#4F555A", "#1A1A1A"], colorNames: ["كحلي داكن", "برجندي غني", "جنزاري فاخر", "رمادي مودرن", "أسود ملكي"], sizes: ["S", "M", "L", "XL", "XXL", "XXXL"], badge: "جديد", category: "labcoat" },
+            { id: 2, name: "اسكراب ذكي كلاسيكي", enName: "Smart Scrub - Classic", price: 100, oldPrice: 130, desc: "هندسة حركية وقصة مريحة للغاية، مصمم للحركة المستمرة بأناقة.", fullDesc: "اسكراب ذكي كلاسيكي يعتمد على هندسة حركية متطورة وقصة مريحة للغاية. مصمم خصيصاً للكوادر الطبية التي تتطلب حركة مستمرة دون التضحية بالأناقة.", features: ["هندسة حركية متطورة", "قصة مريحة", "خفة الوزن", "تصميم كلاسيكي", "متانة عالية"], colors: ["#121E2C", "#4A1521", "#0E5E63", "#4F555A", "#1A1A1A"], colorNames: ["كحلي داكن", "برجندي غني", "جنزاري فاخر", "رمادي مودرن", "أسود ملكي"], sizes: ["S", "M", "L", "XL", "XXL", "XXXL"], badge: null, category: "scrub" },
+            { id: 3, name: "اسكراب الدرع النانوي", enName: "Nano-Shield Scrub", price: 100, oldPrice: 160, desc: "معالجة نانو متقدمة طاردة للبقع والسوائل والدم والكلور.", fullDesc: "حصرية لإصدارات ZAD: نسيج معزز بطبقة نانوية غير مرئية توفر حماية فائقة وطاردة بالكامل للسوائل، قطرات الدم، بقع البيتادين المركزة، والكلور. يتضمن مثلث الحركة الديناميكي لحرية حركة كاملة.", features: ["تقنية نانو الطاردة للبقع", "حماية من الدم والكلور", "مثلث الحركة الديناميكي", "180° حرية الحركة", "هيكل هجين وطيات تمدد"], colors: ["#121E2C", "#4A1521", "#0E5E63", "#4F555A", "#1A1A1A"], colorNames: ["كحلي داكن", "برجندي غني", "جنزاري فاخر", "رمادي مودرن", "أسود ملكي"], sizes: ["S", "M", "L", "XL", "XXL", "XXXL"], badge: "تقنية حصرية", category: "scrub" }
+        ];
+
+        const blogPosts = [
+            { title: "كيف تختار المقاس المثالي لزيك الطبي؟", excerpt: "دليل شامل لاختيار المقاس المناسب للبالطو والاسكراب الطبي، مع جدول المقاسات الدولي ونصائح للحصول على القصة المثالية.", tag: "نصائح", date: "24 يونيو 2026" },
+            { title: "تقنية النانو في الأزياء الطبية: ما الفرق؟", excerpt: "تعرف على كيفية عمل الطبقة النانوية الطاردة للبقع ولماذا تعتبر ثورة في حماية الكوادر الطبية من التلوث والسوائل.", tag: "تقنية", date: "20 يونيو 2026" },
+            { title: "5 نصائح للعناية بزيك الطبي الفاخر", excerpt: "تعلم كيف تحافظ على جودة وملمس الأقمشة الفاخرة مع مرور الوقت، من الغسيل الصحيح إلى التخزين المثالي.", tag: "عناية", date: "15 يونيو 2026" },
+            { title: "الألوان المناسبة لبيئة العمل الطبي", excerpt: "دليل اختيار الألوان حسب التخصص الطبي والبيئة العملية، وكيف تؤثر الألوان على مزاج المرضى والكوادر.", tag: "إرشادات", date: "10 يونيو 2026" },
+            { title: "Softex Tech: سر الملمس الحريري", excerpt: "اكتشف التقنية وراء الملمس الانسيابي الحريري في أزياء ZAD وكيف تحافظ على مظهرك المهني طوال اليوم.", tag: "تقنية", date: "5 يونيو 2026" },
+            { title: "لماذا يحتاج الطبيب إلى أكثر من زي واحد؟", excerpt: "أهمية امتلاك مجموعة متنوعة من الأزياء الطبية للمناسبات المختلفة، من الجراحة إلى الاستشارات والمؤتمرات.", tag: "نصائح", date: "1 يونيو 2026" }
+        ];
+
+        let cart = [], currentProduct = null, selectedColor = 0, selectedSize = null;
+
+        function goTo(page) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(page).classList.add('active');
+            document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(a => {
+                a.classList.toggle('active', a.dataset.page === page);
+            });
+            window.scrollTo(0, 0);
+        }
+
+        function showProduct(id) {
+            currentProduct = products[id];
+            selectedColor = 0;
+            selectedSize = null;
+            renderProductDetail();
+            goTo('productDetail');
+        }
+
+        function renderProductCard(p) {
+            return `<div class="product-card" onclick="showProduct(${p.id})"><div class="product-image"><span class="placeholder-text">ZAD</span>${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}</div><div class="product-info"><h3>${p.name}</h3><p class="desc">${p.desc}</p><div class="product-meta"><div class="product-price">${p.price} جنيه${p.oldPrice ? `<span>${p.oldPrice} جنيه</span>` : ''}</div><button class="add-cart-btn" onclick="event.stopPropagation(); addToCart(${p.id})"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg></button></div></div></div>`;
+        }
+
+        function renderProducts() {
+            document.getElementById('featuredProducts').innerHTML = products.slice(0, 4).map(renderProductCard).join('');
+            document.getElementById('allProducts').innerHTML = products.map(renderProductCard).join('');
+        }
+
+        function renderProductDetail() {
+            if (!currentProduct) return;
+            const p = currentProduct;
+            document.getElementById('detailContainer').innerHTML = `<div class="detail-grid"><div class="detail-gallery"><span class="placeholder-text">ZAD</span></div><div class="detail-content"><div class="subtitle">${p.enName}</div><h1>${p.name}</h1><div class="detail-price">${p.price} جنيه</div><p class="detail-desc">${p.fullDesc}</p><div class="detail-section"><h4>اختر اللون</h4><div class="color-options">${p.colors.map((c, i) => `<div class="color-option ${i === selectedColor ? 'active' : ''}" style="background-color: ${c};" onclick="selectColor(${i})" title="${p.colorNames[i]}"></div>`).join('')}</div><p style="margin-top:8px;font-size:13px;color:var(--text-light)">${p.colorNames[selectedColor]}</p></div><div class="detail-section"><h4>اختر المقاس</h4><div class="size-options">${p.sizes.map(s => `<div class="size-option ${s === selectedSize ? 'active' : ''}" onclick="selectSize('${s}')">${s}</div>`).join('')}</div></div><div class="detail-actions"><button class="btn btn-primary" onclick="addCurrentToCart()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>أضف إلى السلة</button><a href="https://wa.me/201018644610?text=مرحباً ZAD، أرغب في طلب: ${encodeURIComponent(p.name)}" class="btn btn-outline" target="_blank"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.134 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>طلب مباشر</a></div><div class="features-list"><h4>✦ المميزات الفاخرة</h4><ul>${p.features.map(f => `<li>${f}</li>`).join('')}</ul></div></div></div>`;
+        }
+
+        function selectColor(idx) { selectedColor = idx; renderProductDetail(); }
+        function selectSize(size) { selectedSize = size; renderProductDetail(); }
+
+        function addToCart(productId) {
+            const p = products[productId];
+            cart.push({ id: Date.now(), productId: p.id, name: p.name, price: p.price, color: p.colorNames[0], size: p.sizes[2] });
+            updateCart();
+            showToast('✓ تمت الإضافة إلى السلة');
+        }
+
+        function addCurrentToCart() {
+            if (!selectedSize) { showToast('⚠️ الرجاء اختيار المقاس أولاً'); return; }
+            cart.push({ id: Date.now(), productId: currentProduct.id, name: currentProduct.name, price: currentProduct.price, color: currentProduct.colorNames[selectedColor], size: selectedSize });
+            updateCart();
+            showToast('✓ تمت الإضافة إلى السلة');
+        }
+
+        function removeFromCart(cartId) { cart = cart.filter(item => item.id !== cartId); updateCart(); }
+
+        function updateCart() {
+            document.getElementById('cartCount').textContent = cart.length;
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            if (cart.length === 0) {
+                cartItems.innerHTML = `<div class="cart-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg><p>السلة فارغة</p></div>`;
+                cartTotal.textContent = '0 جنيه';
+                return;
+            }
+            cartItems.innerHTML = cart.map(item => `<div class="cart-item"><div class="cart-item-img">ZAD</div><div class="cart-item-info"><h4>${item.name}</h4><p>${item.color} / ${item.size}</p><div class="cart-item-price">${item.price} جنيه</div></div><button class="remove-item" onclick="removeFromCart(${item.id})">✕</button></div>`).join('');
+            cartTotal.textContent = cart.reduce((sum, item) => sum + item.price, 0) + ' جنيه';
+        }
+
+        function toggleCart() {
+            document.getElementById('cartOverlay').classList.toggle('open');
+            document.getElementById('cartSidebar').classList.toggle('open');
+        }
+
+        function checkout() {
+            if (cart.length === 0) { showToast('⚠️ السلة فارغة'); return; }
+            let text = '*طلب شراء من ZAD* %0A%0A';
+            let total = 0;
+            cart.forEach((item, i) => { text += `${i+1}. ${item.name} - ${item.color} - ${item.size} (${item.price} جنيه)%0A`; total += item.price; });
+            text += `%0A*الإجمالي: ${total} جنيه* %0A%0Aالرجاء تأكيد الطلب`;
+            window.open(`https://wa.me/201018644610?text=${text}`, '_blank');
+        }
+
+        function renderBlog() {
+            document.getElementById('blogGrid').innerHTML = blogPosts.map(post => `<div class="blog-card"><div class="blog-image"><span>ZAD BLOG</span></div><div class="blog-content"><span class="blog-tag">${post.tag}</span><h3>${post.title}</h3><p>${post.excerpt}</p><div class="blog-meta"><span class="blog-date">${post.date}</span><a href="#" class="read-more">اقرأ المزيد →</a></div></div></div>`).join('');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        function handleContactSubmit(e) { e.preventDefault(); showToast('✓ تم إرسال رسالتك بنجاح!'); e.target.reset(); }
+        function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('open'); document.getElementById('mobileOverlay').classList.toggle('open'); }
+
+        window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50); });
+
+        renderProducts();
+        renderBlog();
+    </script>
+</body>
+</html>
